@@ -19,6 +19,7 @@ Log into the head node and configure experiment:
 ```bash
 $ ssh c220g1-030612.wisc.cloudlab.us
 $ sudo chown -R msevilla:cephfs-PG0 /tmp/*
+$ git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
 $ cd /tmp/progFS-popper/experiments/baseline/
 $ vim hosts vars.yml
 $ ./teardown.sh; ./run.sh
