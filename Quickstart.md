@@ -3,7 +3,7 @@
 Build image and push it to the cloud:
 ```bash
 $ git clone https://github.com/michaelsevilla/progFS-popper.git ~/
-$ cd ~/progFS-popper/experiments/baseline
+$ cd ~/progFS-popper/experiments/baseline-osds
 $ docker/build.sh
 ```
 
