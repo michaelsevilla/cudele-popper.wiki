@@ -20,6 +20,7 @@ Log into the head node and configure experiment:
 ssh c220g1-030612.wisc.cloudlab.us
 for i in `seq 0 40`; do ssh node-$i hostname; done
 sudo chown -R msevilla:cephfs-PG0 /tmp/*
+mv /tmp/progFS-popper /proj/cephfs-PG0/progFS-popper
 git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
 cd /tmp/progFS-popper/experiments/baseline/
 vim vars.yml
