@@ -12,7 +12,7 @@ Deploy Cloudlab nodes using the [CephFS Profile](https://www.cloudlab.us/show-pr
 ```bash
 cd ~/cudele-popper/experiments/baseline/docker/cloudlab/
 export CLOUDLAB_NODES="c220g1-030612.wisc.cloudlab.us [...] c220g1-030603.wisc.cloudlab.us"
-./push_keys.sh
+./pushkeys.sh
 ```
 
 Log into the head node and configure experiment:
@@ -20,6 +20,7 @@ Log into the head node and configure experiment:
 ```bash
 ssh `echo $CLOUDLAB_NODES | awk '{print $1}'`
 for i in `seq 0 24`; do ssh node-$i hostname; done
+for i in `seq 0 24`; do ssh node-$i "sudo hostname node-$i"; done
 sudo chown -R msevilla:cephfs-PG0 /tmp/*
 sudo mv /tmp/cudele-popper/ /mnt/ssd/cudele-popper
 git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
