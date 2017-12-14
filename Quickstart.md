@@ -25,6 +25,7 @@ sudo chown -R msevilla:cephfs-PG0 /tmp/*
 sudo mv /tmp/cudele-popper/ /mnt/ssd/cudele-popper
 git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
 cd /mnt/ssd/cudele-popper/experiments/baseline/
+git checkout revision
 vim vars.yml
 ./teardown.sh; ./run.sh
 ```
