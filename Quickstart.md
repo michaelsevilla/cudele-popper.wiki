@@ -23,8 +23,8 @@ for i in `seq 0 24`; do ssh node-$i hostname; done
 for i in `seq 0 24`; do ssh node-$i "sudo hostname node-$i"; done
 sudo chown -R msevilla:cephfs-PG0 /tmp/*
 git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
-cd /tmp/experiments/baseline/
-git checkout revision
+cd /tmp/cudele-popper/; git checkout revision; git submodule update --init --recursive
+ifconfig | grep "10\.1\.1"
 vim vars.yml
 ./teardown.sh; ./run.sh
 ```
