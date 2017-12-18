@@ -19,12 +19,13 @@ Log into the head node and configure experiment:
 
 ```bash
 ssh `echo $CLOUDLAB_NODES | awk '{print $1}'`
-for i in `seq 0 24`; do ssh node-$i hostname; done
-for i in `seq 0 24`; do ssh node-$i "sudo hostname node-$i"; done
+sudo vim /etc/ssh/ssh_config
+for i in `seq 0 24`; do ssh node-$i "sudo hostname node-$i; hostname"; done
 sudo chown -R msevilla:cephfs-PG0 /tmp/*
+mv /tmp/cudele-popper/ .
 git config --global user.email "mikesevilla3@gmail.com"; git config --global user.name "Michael Sevilla"; git config --global core.editor vim
-cd /tmp/cudele-popper/; git checkout revision; git submodule update --init --recursive
-ifconfig | grep "10\.1\.1"
+cd ~/cudele-popper/; git checkout revision; git submodule update --init --recursive
+ifconfig | grep -B2 "10\.1\.1"
 vim vars.yml
 ./teardown.sh; ./run.sh
 ```
