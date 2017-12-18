@@ -1,3 +1,4 @@
+```
 [
   {
     "target": [
@@ -20,3 +21,4 @@
     "areaMode": "stacked"
   }
 ]
+```
