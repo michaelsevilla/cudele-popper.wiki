@@ -18,7 +18,6 @@ export CLOUDLAB_NODES="c220g1-030612.wisc.cloudlab.us [...] c220g1-030603.wisc.c
 Log into the head node and configure experiment:
 
 ```bash
-ssh `echo $CLOUDLAB_NODES | awk '{print $1}'`
 sudo vim /etc/ssh/ssh_config
 for i in `seq 0 24`; do ssh node-$i "sudo hostname node-$i; hostname"; done
 sudo chown -R msevilla:cephfs-PG0 /tmp/*
@@ -40,9 +39,8 @@ docker run -it --rm --net host -v /users/msevilla/.ssh:/root/.ssh -v /tmp/cudele
 The updates need more room, so we can store them on the extra disk:
 
 ```bash
-sudo fdisk /dev/sdc1
-sudo mkfs.ext4 /dev/sdc1
-sudo mkdir /mnt/ssd; sudo mount /dev/sdc1 /mnt/ssd
+sudo mkfs.ext4 /dev/sdc
+sudo mkdir /mnt/ssd; sudo mount /dev/sdc /mnt/ssd
 sudo mv /tmp/cudele-popper/ /mnt/ssd/cudele-popper
 
 ```
